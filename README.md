@@ -76,12 +76,34 @@ Exemplo de body:
 
 ```json
 {
+  "title": {
+    "pt": "Titulo em PT",
+    "en": "Title in EN",
+    "jp": "Titulo em JP"
+  },
+  "content": {
+    "pt": {
+      "time": 1781160000000,
+      "blocks": [
+        {
+          "id": "abc123",
+          "type": "paragraph",
+          "data": {
+            "text": "Texto com <b>formatacao</b>."
+          }
+        }
+      ],
+      "version": "2.31.0"
+    },
+    "en": { "time": 0, "blocks": [], "version": "2.31.0" },
+    "jp": { "time": 0, "blocks": [], "version": "2.31.0" }
+  },
   "difficulty": "facil",
-  "collectionId": "ID_DA_COLECAO",
-  "coverImage": "https://site.com/capa.jpg",
+  "collectionId": null,
+  "coverImage": "data:image/png;base64,...",
   "language": "pt-BR",
-  "text": "Texto do post",
-  "images": ["https://site.com/imagem-1.jpg"]
+  "text": "Titulo em PT\n\nTexto puro extraido do conteudo PT",
+  "images": ["data:image/png;base64,..."]
 }
 ```
 

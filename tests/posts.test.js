@@ -21,6 +21,36 @@ describe("Posts", () => {
     const createResponse = await request(app)
       .post("/posts")
       .send({
+        title: {
+          pt: "Titulo em PT",
+          en: "Title in EN",
+          jp: "Titulo em JP"
+        },
+        content: {
+          pt: {
+            time: 1781160000000,
+            blocks: [
+              {
+                id: "abc123",
+                type: "header",
+                data: {
+                  text: "Meu subtitulo",
+                  level: 2
+                }
+              },
+              {
+                id: "def456",
+                type: "paragraph",
+                data: {
+                  text: "Texto com <b>formatacao</b>."
+                }
+              }
+            ],
+            version: "2.31.0"
+          },
+          en: { time: 0, blocks: [], version: "2.31.0" },
+          jp: { time: 0, blocks: [], version: "2.31.0" }
+        },
         difficulty: "facil",
         collectionId: collection._id.toString(),
         coverImage: "https://site.com/capa.jpg",
@@ -34,6 +64,31 @@ describe("Posts", () => {
       status: "success",
       message: "Post criado com sucesso",
       data: {
+        title: {
+          pt: "Titulo em PT",
+          en: "Title in EN",
+          jp: "Titulo em JP"
+        },
+        content: {
+          pt: {
+            blocks: [
+              {
+                type: "header",
+                data: {
+                  text: "Meu subtitulo",
+                  level: 2
+                }
+              },
+              {
+                type: "paragraph",
+                data: {
+                  text: "Texto com <b>formatacao</b>."
+                }
+              }
+            ],
+            version: "2.31.0"
+          }
+        },
         difficulty: "facil",
         coverImage: "https://site.com/capa.jpg",
         language: "pt-BR",
@@ -93,5 +148,90 @@ describe("Posts", () => {
 
     expect(response.body.status).toBe("error");
     expect(response.body.message).toContain("required");
+  });
+
+  it("deve criar post com conteudo do Editor.js e colecao nula", async () => {
+    const response = await request(app)
+      .post("/posts")
+      .send({
+        title: {
+          pt: "Titulo em PT",
+          en: "Title in EN",
+          jp: "Titulo em JP"
+        },
+        content: {
+          pt: {
+            time: 1781160000000,
+            blocks: [
+              {
+                id: "abc123",
+                type: "header",
+                data: {
+                  text: "Meu subtitulo",
+                  level: 2
+                }
+              },
+              {
+                id: "ghi789",
+                type: "image",
+                data: {
+                  file: {
+                    url: "data:image/png;base64,abc"
+                  },
+                  caption: "Legenda",
+                  withBorder: false,
+                  stretched: false,
+                  withBackground: false
+                }
+              }
+            ],
+            version: "2.31.0"
+          },
+          en: { time: 0, blocks: [], version: "2.31.0" },
+          jp: { time: 0, blocks: [], version: "2.31.0" }
+        },
+        difficulty: "facil",
+        collectionId: null,
+        coverImage: "data:image/png;base64,cover",
+        language: "pt-BR",
+        text: "Titulo em PT\n\nMeu subtitulo",
+        images: ["data:image/png;base64,abc"]
+      })
+      .expect(201);
+
+    expect(response.body.data).toMatchObject({
+      title: {
+        pt: "Titulo em PT",
+        en: "Title in EN",
+        jp: "Titulo em JP"
+      },
+      content: {
+        pt: {
+          blocks: [
+            {
+              type: "header",
+              data: {
+                text: "Meu subtitulo",
+                level: 2
+              }
+            },
+            {
+              type: "image",
+              data: {
+                file: {
+                  url: "data:image/png;base64,abc"
+                },
+                caption: "Legenda"
+              }
+            }
+          ],
+          version: "2.31.0"
+        }
+      },
+      collectionId: null,
+      coverImage: "data:image/png;base64,cover",
+      text: "Titulo em PT\n\nMeu subtitulo",
+      images: ["data:image/png;base64,abc"]
+    });
   });
 });

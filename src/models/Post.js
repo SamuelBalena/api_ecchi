@@ -1,7 +1,54 @@
 const mongoose = require("mongoose");
 
+const localizedStringSchema = new mongoose.Schema(
+  {
+    pt: {
+      type: String,
+      trim: true,
+      default: ""
+    },
+    en: {
+      type: String,
+      trim: true,
+      default: ""
+    },
+    jp: {
+      type: String,
+      trim: true,
+      default: ""
+    }
+  },
+  { _id: false }
+);
+
+const editorContentSchema = new mongoose.Schema(
+  {
+    pt: {
+      type: mongoose.Schema.Types.Mixed,
+      default: null
+    },
+    en: {
+      type: mongoose.Schema.Types.Mixed,
+      default: null
+    },
+    jp: {
+      type: mongoose.Schema.Types.Mixed,
+      default: null
+    }
+  },
+  { _id: false }
+);
+
 const postSchema = new mongoose.Schema(
   {
+    title: {
+      type: localizedStringSchema,
+      default: () => ({})
+    },
+    content: {
+      type: editorContentSchema,
+      default: () => ({})
+    },
     difficulty: {
       type: String,
       required: true,
@@ -10,7 +57,7 @@ const postSchema = new mongoose.Schema(
     collectionId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Collection",
-      required: true
+      default: null
     },
     coverImage: {
       type: String,

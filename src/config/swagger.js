@@ -65,11 +65,60 @@ const options = {
         },
         Post: {
           type: "object",
-          required: ["difficulty", "collectionId", "coverImage", "language", "text"],
+          required: ["difficulty", "coverImage", "language", "text"],
           properties: {
             _id: {
               type: "string",
               example: "665f4a50a54a7e1b8f9c0001"
+            },
+            title: {
+              type: "object",
+              properties: {
+                pt: {
+                  type: "string",
+                  example: "Titulo em PT"
+                },
+                en: {
+                  type: "string",
+                  example: "Title in EN"
+                },
+                jp: {
+                  type: "string",
+                  example: "Titulo em JP"
+                }
+              }
+            },
+            content: {
+              type: "object",
+              description: "Conteudo estruturado do Editor.js por idioma",
+              additionalProperties: {
+                type: "object"
+              },
+              example: {
+                pt: {
+                  time: 1781160000000,
+                  blocks: [
+                    {
+                      id: "abc123",
+                      type: "paragraph",
+                      data: {
+                        text: "Texto com <b>formatacao</b>."
+                      }
+                    }
+                  ],
+                  version: "2.31.0"
+                },
+                en: {
+                  time: 0,
+                  blocks: [],
+                  version: "2.31.0"
+                },
+                jp: {
+                  time: 0,
+                  blocks: [],
+                  version: "2.31.0"
+                }
+              }
             },
             difficulty: {
               type: "string",
@@ -77,6 +126,7 @@ const options = {
             },
             collectionId: {
               type: "string",
+              nullable: true,
               example: "665f4a50a54a7e1b8f9c0002"
             },
             coverImage: {
